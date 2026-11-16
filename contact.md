@@ -7,7 +7,7 @@ description: "怎么找到我：邮箱、GitHub，以及在什么情况下我会
 sitemap: false
 ---
 
-最靠谱的方式是发邮件：**[2387242844@sjtu.edu.cn](mailto:2387242844@sjtu.edu.cn)**
+最靠谱的方式是发邮件：{% include em.html %}
 
 我一般一周内回信。几种情况可以直接说结论，不用铺垫：
 
@@ -18,7 +18,9 @@ sitemap: false
 {% if site.data.settings.social %}
 ## 其它地方
 
+<ul>
 {% for item in site.data.settings.social %}
-- [{{ item.label }}]({{ item.url }})
+<li>{% if item.url contains "mailto:" %}{% assign addr = item.url | remove: "mailto:" %}{% include em.html email=addr text=item.label %}{% else %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label }}</a>{% endif %}</li>
 {% endfor %}
+</ul>
 {% endif %}

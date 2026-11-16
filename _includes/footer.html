@@ -4,16 +4,18 @@
       <p class="footer-name">{{ site.data.settings.author.name_zh }}（{{ site.data.settings.author.name }}）</p>
       <p class="footer-meta">
         © {{ "now" | date: "%Y" }} ·
-        <a href="mailto:{{ site.data.settings.contact.email }}">{{ site.data.settings.contact.email }}</a>
+        {% include em.html %}
       </p>
     </div>
     <ul class="footer-links">
       {% for s in site.data.settings.social %}
-      <li><a href="{{ s.url }}" rel="me noopener"{% if s.url contains "mailto:" %}{% else %} target="_blank"{% endif %}>{{ s.label }}</a></li>
+      <li>
+        {% if s.url contains "mailto:" %}{% assign addr = s.url | remove: "mailto:" %}{% include em.html email=addr text=s.label %}{% else %}<a href="{{ s.url }}" rel="me noopener" target="_blank">{{ s.label }}</a>{% endif %}
+      </li>
       {% endfor %}
       <li><a href="{{ "/sitemap.xml" | relative_url }}">Sitemap</a></li>
     </ul>
     <p class="footer-build">用 Jekyll 写成，托管在 GitHub Pages。</p>
   </div>
 </footer>
-<script src="{{ "/assets/js/theme.js" | relative_url }}" defer></script>
+<script src="{{ "/assets/js/theme.js" | relative_url }}?v=2" defer></script>

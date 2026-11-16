@@ -1,0 +1,15 @@
+{%- comment -%}
+  邮箱渲染：输出的 HTML 里不出现完整的 user@domain 字符串。
+  真实地址只写在 _data/settings.yml 的 contact.email 一处，
+  浏览器里由 assets/js/theme.js 把 data-u / data-h 拼回去并生成 mailto: 链接。
+  没有 JavaScript 时显示 "2387242844 at sjtu dot edu dot cn"，人眼照样能看懂。
+  可选参数 text：链接文字用传入的值（例如社交列表里的 "Email"），而不是地址本身。
+{%- endcomment -%}
+{%- assign e = include.email | default: site.data.settings.contact.email -%}
+{%- assign at = e | split: "@" -%}
+{%- assign host = at[1] | split: "." -%}
+{%- if include.text -%}
+<a class="em" data-keep data-u="{{ at[0] }}" data-h="{{ host | join: "," }}" href="#">{{ include.text }}</a>
+{%- else -%}
+<a class="em" data-u="{{ at[0] }}" data-h="{{ host | join: "," }}" href="#" title="邮件联系">{{ at[0] }} at {{ host | join: " dot " }}</a>
+{%- endif -%}

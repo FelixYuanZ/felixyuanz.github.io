@@ -13,7 +13,7 @@ nav: home
     {% for i in a.interests %}<li>{{ i }}</li>{% endfor %}
   </ul>
   <p class="hero-links">
-    {% for l in s.social %}<a href="{{ l.url }}"{% if l.url contains "mailto:" %}{% else %} target="_blank" rel="noopener"{% endif %}>{{ l.label }}</a>{% endfor %}
+    {% for l in s.social %}{% if l.url contains "mailto:" %}{% assign addr = l.url | remove: "mailto:" %}{% include em.html email=addr text=l.label %}{% else %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endif %}{% endfor %}
     <a href="{{ "/cv/" | relative_url }}">CV</a>
   </p>
 </section>

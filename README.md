@@ -18,11 +18,28 @@
 | 4 | `cv.md` | "专业名称"、课程、GPA、活动那一节的所有 `<!-- TODO -->` | 招生老师一眼看出是模板 |
 | 5 | `now.md` | 时间、学校、方向 + 那个 TODO | 同上 |
 
-**最省事的做法**：在编辑器里全局搜索 `TODO` 和 `（示例）`，逐个确认。已经替你替换掉的占位符：`your-username` → `FelixYuanZ` / `felixyuanz.github.io`；`Eugene` → `徐元哲` / `Felix Xu`；`change-me@example.com` → `2387242844@sjtu.edu.cn`（`_data/settings.yml` 两处、`contact.md` 两处、`cv.md` 一处，共 5 处）。
+**最省事的做法**：在编辑器里全局搜索 `TODO` 和 `（示例）`，逐个确认。已经替你替换掉的占位符：`your-username` → `FelixYuanZ` / `felixyuanz.github.io`；`Eugene` → `徐元哲` / `Felix Xu`；`change-me@example.com` → `2387242844@sjtu.edu.cn`（现在只在 `_data/settings.yml` 里出现两行，其余页面都通过 `{% include em.html %}` 读它，见 1.1）。
 
 > 拉丁名我按"徐 → Xu"写成 `Felix Xu`。如果你以后要投稿、申请、进实验室，学术界更常用护照拼法 **Yuanzhe Xu**，那就把 `_data/settings.yml` 的 `author.name` 改掉（这一行会同时影响页脚和搜索引擎读到的 JSON-LD），站点显示名 `title` 保持"徐元哲 Felix"没问题。
 
-> 邮箱挂在公开页面上一定会被爬虫抓走，垃圾邮件会变多是必然事件。学术主页一般照挂不误，因为交换邮箱的价值更高；真受不了了再换成"点击展开"或者只留 GitHub/表单。
+### 1.1 邮箱是怎么防爬虫的
+
+邮箱在**源码里只有一处明文**（`_data/settings.yml` 的 `contact.email`），页面上所有出现它的地方（页脚、首页社交条、`/contact/`、`/cv/`）都走 `_includes/em.html`。这个 include 输出的 HTML 长这样：
+
+```html
+<a class="em" data-u="2387242844" data-h="sjtu,edu,cn" href="#">2387242844 at sjtu dot edu dot cn</a>
+```
+
+浏览器加载后由 `assets/js/theme.js` 把 `data-h` 按逗号还原成点、和 `data-u` 拼成完整地址，写进链接文字和 `mailto:`，然后**把这两个属性从 DOM 上删掉**。
+
+- **挡得住**：正则型邮箱收割脚本（`[\w.+-]+@[\w-]+\.[\w.]+` 在下载的 HTML 里匹配不到任何东西）、`curl` 类只取源码不执行 JS 的抓取器、以及搜索引擎对邮箱地址的索引。
+- **挡不住**：会执行 JavaScript 的抓取器（无头浏览器，成本高，只有专门针对你的人才会用）；**还有你仓库的源码** —— `settings.yml` 里那行永远是明文，任何点开仓库的人都能看到。所以这不是隐私，是**把自动收割的成本抬高**。
+- **关掉这个机制**：把模板里的 `{% include em.html %}` 换回 `<a href="mailto:{{ site.data.settings.contact.email }}">…</a>` 就行，JS 找不到 `[data-u]` 会安静地什么都不做。
+- **换邮箱**：只改 `_data/settings.yml` 的 `contact.email` 一行，再把 `social` 里那条 `mailto:` 的地址跟着改。别改模板。
+
+> **不要用 Cloudflare 的邮箱混淆**（网上教程里最常见的方案，`data-cfemail` + `/cdn-cgi/l/email-protection`）。它要求站点经过 Cloudflare 的边缘节点，而 `*.github.io` 不经过，Cloudflare 的重写脚本永远不会运行，结果只是链接坏掉。同理，HTML 实体编码（`&#64;`）对任何像样的爬虫都无效 —— 解析器会先还原实体。
+
+> 想更彻底只有两条路：① **公开一个可丢弃的转发地址**（Gmail/Outlook 别名转发到交大邮箱，被刷屏了就换别名，主邮箱不动）—— 性价比最高，且不用改代码；② **改成表单**（Cloudflare Worker + Turnstile，或 Formspree 免费额度）—— 彻底不公开地址，代价是别人不能直接用邮件客户端回复，还要维护一个第三方。现在这个方案够用了，真收到大量垃圾邮件再上 ①。
 
 ---
 
@@ -96,7 +113,7 @@ Source 选 **GitHub Actions**，其余不用填。然后仓库顶部标签栏点
 ```
 _config.yml              站点骨架：链接规则、collection 定义、插件
 _data/settings.yml       所有个人信息 —— 日常只用改这个文件
-_includes/               页面片段（head / nav / footer / 卡片 / 列表行）
+_includes/               页面片段（head / nav / footer / 卡片 / 列表行 / em 邮箱混淆）
 _layouts/                5 种页面模板：default page work note reading post
 index.html               首页
 projects/ notes/ reading/ blog/   四个列表页
@@ -202,5 +219,6 @@ Jekyll 需要 Ruby，你这台机器上没有。三条路，按推荐顺序：
 
 - 已校验的部分：结构、YAML 前置数据、Liquid 变量与标签配对、include 引用关系、内部链接、Markdown 渲染（表格/代码块/引用块）。做法是用一个自写的 Jekyll 子集渲染器把整站跑了一遍（18 个页面，无警告、无坏链），再把渲染出的 HTML 用无头 Edge 在 1440px 与 360px 两档宽度下截图，逐页看过明暗两种配色。
 - 未校验的部分：真正的 `bundle exec jekyll build` 本机跑不了（没有 Ruby），但**线上已经用真 Jekyll 构建成功**，两条路径都验过了：branch 模式（Jekyll 3.10）和 Actions（Jekyll 4.3）各跑绿一次，我逐个 URL 核对过线上产物 —— 首页、四个列表页、`/work/minishell/`、`/note/…`、`/paper/…`、`/cv/`、`/now/`、`/contact/`、`/404.html`、`/assets/css/main.css`、`/assets/js/theme.js`、两张图片、`/sitemap.xml`（16 条 URL）全部 200，permalink 和绝对路径都对。`/blog/page2/` 和 `/feed.xml` 是 404，属于预期：前者只有一篇博客、没有第二页，后者要按第 6 节启用了 `jekyll-feed` 才有。
+- 邮箱混淆单独验过：渲染产物里 `2387242844@sjtu.edu.cn` 出现 0 次（只有拆开的 `data-u` / `data-h`），再用无头 Edge 执行 JS 后 dump DOM，确认三个页面都拼回了 `mailto:`、链接文字正确、且 `data-u` 残留 0 个。**这一步依赖 JavaScript**：浏览器禁用 JS 时看到的是 `2387242844 at sjtu dot edu dot cn`，能看懂但点不动。
 - 仍然没人替你看过的：数学公式渲染（站内目前没有页面开 `math: true`）、真机上的暗色模式与窄屏（我只在无头浏览器里截过 1440px / 360px）、以及任何一篇示例内容的**事实正确性**。
 - 全站示例内容都带「这是示例条目」的引用块。发布前务必核实事实、替换数字，或者整篇删掉——**留着编造的项目比没有项目更糟**。

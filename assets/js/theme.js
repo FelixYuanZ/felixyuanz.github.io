@@ -26,3 +26,21 @@
     }
   });
 })();
+
+// 邮箱拼装：源码里只有 data-u（用户名）和 data-h（域名按点拆成逗号），
+// 渲染出来的 HTML 没有连续的 user@domain，正则型邮箱爬虫抓不到。
+// 拼完之后把两个属性删掉，DOM 里也只剩一个正常的 mailto 链接。
+(function () {
+  var links = document.querySelectorAll("a.em[data-u][data-h]");
+  for (var i = 0; i < links.length; i++) {
+    var el = links[i];
+    var user = el.getAttribute("data-u");
+    var host = el.getAttribute("data-h").split(",").join(".");
+    if (!user || !host) continue;
+    var addr = user + "@" + host;
+    el.setAttribute("href", "mailto:" + addr);
+    if (el.getAttribute("data-keep") === null) el.textContent = addr;
+    el.removeAttribute("data-u");
+    el.removeAttribute("data-h");
+  }
+})();
