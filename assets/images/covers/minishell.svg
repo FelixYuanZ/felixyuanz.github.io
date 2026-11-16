@@ -5,13 +5,13 @@
     <circle cx="140" cy="140" r="10"/><circle cx="176" cy="140" r="10"/><circle cx="212" cy="140" r="10"/>
   </g>
   <g font-family="monospace" font-size="30" fill="#e6e4df">
-    <text x="140" y="250"><tspan fill="#7aa7f0">eugene@sjtu</tspan>:~$ ls -l /proc/self</text>
-    <text x="140" y="300">-r--r--r-- 1 eugene eugene 0 Nov 15 21:04 exe</text>
-    <text x="140" y="360"><tspan fill="#7aa7f0">eugene@sjtu</tspan>:~$ cat a.txt | grep err | wc -l</text>
+    <text x="140" y="250"><tspan fill="#7aa7f0">felix@sjtu</tspan>:~$ ls -l /proc/self</text>
+    <text x="140" y="300">-r--r--r-- 1 felix felix 0 Nov 15 21:04 exe</text>
+    <text x="140" y="360"><tspan fill="#7aa7f0">felix@sjtu</tspan>:~$ cat a.txt | grep err | wc -l</text>
     <text x="140" y="410">      17</text>
-    <text x="140" y="470"><tspan fill="#7aa7f0">eugene@sjtu</tspan>:~$ sleep 5 &amp;</text>
+    <text x="140" y="470"><tspan fill="#7aa7f0">felix@sjtu</tspan>:~$ sleep 5 &amp;</text>
     <text x="140" y="520">[1] 20493</text>
-    <text x="140" y="580"><tspan fill="#7aa7f0">eugene@sjtu</tspan>:~$ <tspan fill="#7aa7f0" opacity="0.9">█</tspan></text>
+    <text x="140" y="580"><tspan fill="#7aa7f0">felix@sjtu</tspan>:~$ <tspan fill="#7aa7f0" opacity="0.9">█</tspan></text>
   </g>
   <text x="640" y="686" font-family="monospace" font-size="24" fill="#7d838e" text-anchor="middle">封面占位图 · 换成你自己终端的截图</text>
 </svg>

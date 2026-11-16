@@ -3,7 +3,7 @@
 #  改完 commit + push，一分钟后线上就更新了。不需要动任何 HTML。
 # ============================================================
 
-title: "Eugene"                # 网站显示名（建议与 GitHub 显示名一致）
+title: "徐元哲 Felix"           # 网站显示名（导航栏左上角、浏览器标题、og:site_name）
 description: "本科生的学习记录：C++、系统编程、论文笔记，以及从零实现系列。"
 
 # 导航栏。key 用于高亮当前栏目，页面 front matter 里写 nav: <key> 即可。
@@ -31,8 +31,8 @@ menu:
     url: "/blog/"
 
 author:
-  name: "Eugene"
-  name_zh: "（替换成你的中文全名）"
+  name: "Felix Xu"              # 拉丁名：JSON-LD 的 Person.name、搜索引擎与引用里用的名字
+  name_zh: "徐元哲"
   job_title: "本科生"
   affiliation: "上海交通大学"
   affiliation_url: "https://www.sjtu.edu.cn/"
@@ -51,12 +51,12 @@ author:
     - "https://github.com/FelixYuanZ"
 
 contact:
-  email: "change-me@example.com"
+  email: "2387242844@sjtu.edu.cn"
   note: "课程交流、组队、内推，或者只是问一个问题，都欢迎。"
 
 social:
   - label: "Email"
-    url: "mailto:change-me@example.com"
+    url: "mailto:2387242844@sjtu.edu.cn"
   - label: "GitHub"
     url: "https://github.com/FelixYuanZ"
 

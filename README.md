@@ -6,20 +6,23 @@
 
 ---
 
-## 1. 部署前必须替换的地方
+## 1. 还需要你本人填的地方
 
-全部集中在下面 6 处。改完就能上线，其它文件不用动。
+姓名、邮箱、仓库名、链接都已经填成真实值了。剩下的是**只有你自己知道的信息**，共 5 处：
 
 | # | 文件 | 改什么 | 不改会怎样 |
 |---|---|---|---|
-| 1 | `_config.yml` 第 5 行 | ~~`url`~~ 已按 `https://felixyuanz.github.io` 填好，如果你的仓库名不是 `FelixYuanZ.github.io` 才需要改 | 页面里的 canonical / OG 链接指向别人的域名，SEO 直接废掉 |
-| 2 | `_data/settings.yml` | `title`、`author.name`、`author.name_zh`、`author.affiliation`、`contact.email`、`social` 里的 URL | 首页和页脚显示占位文字 |
-| 3 | `_data/settings.yml` 的 `avatar` | 换成你自己的照片路径 | 首页头像是个写着"换掉我"的圆圈 |
-| 4 | `assets/images/og-default.png` | 换成 1200×630 的真实图片 | 微信/Twitter 分享出去没有预览图 |
-| 5 | `contact.md` 第 10 行 | 邮箱（显示文字 + `mailto:` 两处都要改） | 别人给你发不了邮件 |
-| 6 | `now.md` / `cv.md` | 把所有 `<!-- TODO -->` 和"（示例）"处理掉 | 招生老师一眼看出是模板 |
+| 1 | `_data/settings.yml` 的 `interests` + `hero` | 那五个方向标签和首页两句大字，是不是你真的想写的东西 | 别人搜到的关键词不是你的 |
+| 2 | `_data/settings.yml` 的 `avatar` | 换成你自己的照片路径（现在是占位圆圈） | 首页头像是个写着"换掉我"的图 |
+| 3 | `assets/images/og-default.png` | 换成 1200×630 的真实图片 | 微信/Twitter 分享出去没有预览图 |
+| 4 | `cv.md` | "专业名称"、课程、GPA、活动那一节的所有 `<!-- TODO -->` | 招生老师一眼看出是模板 |
+| 5 | `now.md` | 时间、学校、方向 + 那个 TODO | 同上 |
 
-**最省事的做法**：在编辑器里全局搜索这两个字符串，逐个确认替换 —— `change-me@example.com`、`Eugene`。用户名那批（`your-username`）已经替你替换成 `FelixYuanZ` / `felixyuanz.github.io` 了。
+**最省事的做法**：在编辑器里全局搜索 `TODO` 和 `（示例）`，逐个确认。已经替你替换掉的占位符：`your-username` → `FelixYuanZ` / `felixyuanz.github.io`；`Eugene` → `徐元哲` / `Felix Xu`；`change-me@example.com` → `2387242844@sjtu.edu.cn`（`_data/settings.yml` 两处、`contact.md` 两处、`cv.md` 一处，共 5 处）。
+
+> 拉丁名我按"徐 → Xu"写成 `Felix Xu`。如果你以后要投稿、申请、进实验室，学术界更常用护照拼法 **Yuanzhe Xu**，那就把 `_data/settings.yml` 的 `author.name` 改掉（这一行会同时影响页脚和搜索引擎读到的 JSON-LD），站点显示名 `title` 保持"徐元哲 Felix"没问题。
+
+> 邮箱挂在公开页面上一定会被爬虫抓走，垃圾邮件会变多是必然事件。学术主页一般照挂不误，因为交换邮箱的价值更高；真受不了了再换成"点击展开"或者只留 GitHub/表单。
 
 ---
 

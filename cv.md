@@ -3,9 +3,11 @@ layout: page
 nav: cv
 title: "CV"
 permalink: /cv/
-description: "Eugene 的学术简历：教育背景、课程项目、写作与技能。"
+description: "徐元哲（Felix Xu）的学术简历：教育背景、课程项目、写作与技能。"
 lede: "这份页面在浏览器里按 Ctrl+P 就能打印成一页 A4。Markdown 源文件就是 cv.md，改起来没有心理负担。"
 ---
+
+**徐元哲（Felix Xu）** ｜ 上海交通大学 · 本科生 ｜ <2387242844@sjtu.edu.cn> ｜ <https://felixyuanz.github.io>
 
 ## 教育
 
@@ -44,6 +46,6 @@ lede: "这份页面在浏览器里按 Ctrl+P 就能打印成一页 A4。Markdown
 
 ## 联系方式
 
-- 邮箱：<change-me@example.com>
+- 邮箱：<2387242844@sjtu.edu.cn>
 - GitHub：<https://github.com/FelixYuanZ>
 - 主页：<https://felixyuanz.github.io>

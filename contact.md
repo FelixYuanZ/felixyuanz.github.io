@@ -7,9 +7,7 @@ description: "怎么找到我：邮箱、GitHub，以及在什么情况下我会
 sitemap: false
 ---
 
-最靠谱的方式是发邮件：**[change-me@example.com](mailto:change-me@example.com)**
-
-> TODO：把上面这一行的邮箱改成你自己的（两处都要改：显示文字和 `mailto:` 里的地址）。
+最靠谱的方式是发邮件：**[2387242844@sjtu.edu.cn](mailto:2387242844@sjtu.edu.cn)**
 
 我一般一周内回信。几种情况可以直接说结论，不用铺垫：
 
