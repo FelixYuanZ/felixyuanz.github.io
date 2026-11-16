@@ -53,11 +53,38 @@ git push -u origin main
 
 ### 2.3 打开 Pages（这一步最容易漏）
 
-仓库页面 → **Settings** → 左侧 **Pages** → **Build and deployment** → **Source** 选 **GitHub Actions**（不是 "Deploy from a branch"）。
+GitHub Pages 有两条构建路径，**二选一**，本站两条都能跑通（A 条我已在线上实测过：首页、`/work/minishell/`、`/blog/`、`/cv/`、`/assets/css/main.css`、`/sitemap.xml`、`/404.html` 全部 200，链接和 permalink 都正确）。
 
-然后仓库顶部标签栏点 **Actions**，能看到 "Deploy Jekyll site to Pages" 正在跑。绿色 ✓ 之后，访问 `https://felixyuanz.github.io`。
+**A. Deploy from a branch —— 最省事，开箱即用**
+
+仓库页面 → **Settings** → 左侧 **Pages** → **Build and deployment** → **Source** 选 **Deploy from a branch** → **Branch** 选 `main` + `/ (root)` → **Save**。
+
+这条路径用的是 GitHub **内置的** `github-pages` gem（截至 2026-11 是 233 版，里面锁的是 Jekyll **3.10.0**），**仓库里的 `Gemfile` 会被整个忽略**，插件只能用官方白名单。本站只依赖 `jekyll-paginate` 和 `jekyll-sitemap`，两个都在白名单里，所以什么都不用配。
+
+**B. GitHub Actions —— 版本可控，报错能看**
+
+Source 选 **GitHub Actions**，其余不用填。然后仓库顶部标签栏点 **Actions**，能看到 "Deploy Jekyll site to Pages" 正在跑，绿色 ✓ 之后访问 `https://felixyuanz.github.io`。
+
+这条走的是 `.github/workflows/pages.yml`：Ruby 3.3 → `bundle install` → `JEKYLL_ENV=production bundle exec jekyll build`，用的就是 `Gemfile` 里写的 **Jekyll 4.3**，和将来你在别的环境里构建结果一致。
 
 > 如果 Actions 里那条工作流根本没出现：说明 `.github/workflows/pages.yml` 没被推上去，检查 `git status` 有没有未提交的改动。
+
+**怎么选**
+
+| | Deploy from a branch | GitHub Actions |
+|---|---|---|
+| 配置成本 | 三次点击 | 已经配好了，改个下拉框 |
+| Jekyll 版本 | GitHub 锁死（现为 3.10），忽略你的 `Gemfile` | `Gemfile` 说了算（本站写的是 4.3） |
+| 插件 | 只有官方白名单，`_plugins/` 自定义 Ruby 插件**禁止** | 白名单外的 gem、`_plugins/` 随便用 |
+| 构建失败时 | 只发一封邮件，日志基本看不到，线上继续挂旧版本 | Actions 页面有完整日志，红叉一眼看到 |
+| 速度 | 排队，几十秒到几分钟 | 公开仓库不限分钟数，一般 40–70 秒 |
+| 以后加东西（图片压缩、自动测试、更多 gem） | 加不了 | 往 workflow 里加一步就行 |
+
+**我的建议：现在能打开就别动它。** 这不是"必须用 Actions"，两条路对当前这个站产出是一样的结果。等到出现下面三种情况之一，再把下拉框切到 GitHub Actions，两分钟的事：
+
+1. 页面没更新，你怀疑构建挂了但看不到原因；
+2. 你想用白名单外的 gem，或者写 `_plugins/` 里的自定义插件；
+3. 你想加构建步骤（压缩图片、生成 RSS、跑链接检查）。
 
 ---
 
@@ -171,5 +198,6 @@ Jekyll 需要 Ruby，你这台机器上没有。三条路，按推荐顺序：
 ## 7. 这个脚手架的状态（诚实说明）
 
 - 已校验的部分：结构、YAML 前置数据、Liquid 变量与标签配对、include 引用关系、内部链接、Markdown 渲染（表格/代码块/引用块）。做法是用一个自写的 Jekyll 子集渲染器把整站跑了一遍（18 个页面，无警告、无坏链），再把渲染出的 HTML 用无头 Edge 在 1440px 与 360px 两档宽度下截图，逐页看过明暗两种配色。
-- 未校验的部分：真正的 `bundle exec jekyll build` **没有跑过**（本机没有 Ruby）。上面那个渲染器只覆盖本站用到的语法，不等于 Jekyll。所以第一次 push 后请盯一下 Actions 的输出；如果报红，把错误日志原文贴回来，我改。
+- 未校验的部分：真正的 `bundle exec jekyll build` 本机跑不了（没有 Ruby），但**线上已经用真 Jekyll 构建成功**，两条路径都验过了：branch 模式（Jekyll 3.10）和 Actions（Jekyll 4.3）各跑绿一次，我逐个 URL 核对过线上产物 —— 首页、四个列表页、`/work/minishell/`、`/note/…`、`/paper/…`、`/cv/`、`/now/`、`/contact/`、`/404.html`、`/assets/css/main.css`、`/assets/js/theme.js`、两张图片、`/sitemap.xml`（16 条 URL）全部 200，permalink 和绝对路径都对。`/blog/page2/` 和 `/feed.xml` 是 404，属于预期：前者只有一篇博客、没有第二页，后者要按第 6 节启用了 `jekyll-feed` 才有。
+- 仍然没人替你看过的：数学公式渲染（站内目前没有页面开 `math: true`）、真机上的暗色模式与窄屏（我只在无头浏览器里截过 1440px / 360px）、以及任何一篇示例内容的**事实正确性**。
 - 全站示例内容都带「这是示例条目」的引用块。发布前务必核实事实、替换数字，或者整篇删掉——**留着编造的项目比没有项目更糟**。
