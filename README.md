@@ -28,8 +28,9 @@
 ### 2.1 在 GitHub 上建仓库
 
 1. 打开 <https://github.com/new>
-2. Repository name **必须完全等于**你的用户名加后缀：`FelixYuanZ.github.io`
-   （名字错一个字符，地址就变成 `/仓库名/` 子路径，`_config.yml` 里的 url 和 baseurl 都得跟着改。）
+2. Repository name 填 **`felixyuanz.github.io`（全小写）**。
+   GitHub 官方文档明确规定：用户名里含大写字母时，仓库名必须把字母**全部小写**（"If your user or organization name contains uppercase letters, you must lowercase the letters."）。
+   名字错了或大小写不对，地址就变成 `/仓库名/` 子路径，`_config.yml` 里的 url 和 baseurl 都得跟着改。
 3. 选 **Public**。
 4. **不要**勾选 "Add a README"、不要选 .gitignore、不要选 license —— 本地已经有文件了，勾了会产生冲突。
 5. Create repository。
@@ -44,7 +45,7 @@ git init
 git add -A
 git commit -m "个人主页第一版：Jekyll + GitHub Pages"
 git branch -M main
-git remote add origin https://github.com/FelixYuanZ/FelixYuanZ.github.io.git
+git remote add origin https://github.com/FelixYuanZ/felixyuanz.github.io.git
 git push -u origin main
 ```
 
