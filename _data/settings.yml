@@ -1,0 +1,73 @@
+# ============================================================
+#  全站唯一需要改的个人信息文件。
+#  改完 commit + push，一分钟后线上就更新了。不需要动任何 HTML。
+# ============================================================
+
+title: "Eugene"                # 网站显示名（建议与 GitHub 显示名一致）
+description: "本科生的学习记录：C++、系统编程、论文笔记，以及从零实现系列。"
+
+# 导航栏。key 用于高亮当前栏目，页面 front matter 里写 nav: <key> 即可。
+menu:
+  - key: home
+    title: "首页"
+    url: "/"
+  - key: projects
+    title: "项目"
+    url: "/projects/"
+  - key: notes
+    title: "笔记"
+    url: "/notes/"
+  - key: reading
+    title: "论文"
+    url: "/reading/"
+  - key: cv
+    title: "CV"
+    url: "/cv/"
+  - key: now
+    title: "现在"
+    url: "/now/"
+  - key: blog
+    title: "博客"
+    url: "/blog/"
+
+author:
+  name: "Eugene"
+  name_zh: "（替换成你的中文全名）"
+  job_title: "本科生"
+  affiliation: "上海交通大学"
+  affiliation_url: "https://www.sjtu.edu.cn/"
+  # 兴趣方向会渲染成首页的一排标签，也是搜索引擎认识你的关键词。
+  # 大一没有成果没关系，方向本身就是一种信息量。
+  interests:
+    - "系统编程"
+    - "C++"
+    - "高性能计算"
+    - "AI Infra"
+    - "从零实现"
+  # 首页头像。换成真实照片后把这行改成 /assets/images/avatar.jpg
+  avatar: "/assets/images/avatar.svg"
+  bio: "把课上学的东西写成能跑、能看懂、能被搜到的东西。"
+  same_as:
+    - "https://github.com/FelixYuanZ"
+
+contact:
+  email: "change-me@example.com"
+  note: "课程交流、组队、内推，或者只是问一个问题，都欢迎。"
+
+social:
+  - label: "Email"
+    url: "mailto:change-me@example.com"
+  - label: "GitHub"
+    url: "https://github.com/FelixYuanZ"
+
+# 首页顶部那段大字。
+hero:
+  title: "我在学怎么把复杂的东西拆开。"
+  description: "大一新生。这里记录我读过的代码、跑过的实验，和那些没完全读懂但硬着头皮记下来的论文。"
+
+seo:
+  # 分享出去时显示的图片：1200x630 的 jpg 或 png（社交平台和微信都不支持 svg）。
+  default_image: "/assets/images/og-default.png"
+  # 拿到 Google / Bing 站长平台的 HTML 验证码后填在这里，留空则不输出标签。
+  google_site_verification: ""
+  bing_site_verification: ""

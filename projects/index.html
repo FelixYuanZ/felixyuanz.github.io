@@ -1,0 +1,19 @@
+---
+layout: default
+nav: projects
+---
+{% assign works = site.works | sort: "date" | reverse %}
+<article class="listing">
+  <header class="page-head">
+    <h1>项目</h1>
+    <p class="lede">课程作业里认真做的部分、自己从零写的东西，和被拆开后重新装回去的实验。每一个都保证有能跑通的代码。</p>
+  </header>
+  <div class="card-grid">
+    {% for w in works %}
+    {% include work-card.html item=w %}
+    {% endfor %}
+  </div>
+  {% if works.size == 0 %}
+  <p class="empty">还没有内容。往 <code>_works/</code> 里放一个 <code>.md</code> 文件就会出现第一张卡片。</p>
+  {% endif %}
+</article>

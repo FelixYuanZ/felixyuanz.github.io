@@ -1,0 +1,19 @@
+---
+layout: default
+nav: notes
+---
+{% assign notes = site.notes | sort: "date" | reverse %}
+<article class="listing">
+  <header class="page-head">
+    <h1>笔记</h1>
+    <p class="lede">把课上、书上和代码里读到的东西用自己的话重新讲一遍。写不清楚的地方，通常就是自己没懂的地方。</p>
+  </header>
+  <ul class="rows rows-lg">
+    {% for n in notes %}
+    {% include entry-row.html item=n kind="笔记" %}
+    {% endfor %}
+  </ul>
+  {% if notes.size == 0 %}
+  <p class="empty">还没有内容。往 <code>_notes/</code> 里放一个 <code>.md</code> 文件就会出现第一条。</p>
+  {% endif %}
+</article>

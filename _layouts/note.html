@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<article class="entry note-entry">
+  <header class="entry-head">
+    <p class="eyebrow">笔记</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}
+    <p class="lede">{{ page.summary }}</p>
+    {% endif %}
+    <p class="entry-meta">
+      <time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%Y年%m月%d日" }}</time>
+      {% if page.updated %}<span>更新于 {{ page.updated | date: "%Y年%m月%d日" }}</span>{% endif %}
+    </p>
+    {% if page.tags %}
+    <ul class="taglist">
+      {% for t in page.tags %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+{{ content }}
+  </div>
+
+  <nav class="backline">
+    <a href="{{ "/notes/" | relative_url }}">← 全部笔记</a>
+  </nav>
+</article>

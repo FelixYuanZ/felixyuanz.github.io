@@ -1,0 +1,72 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign a = site.data.settings.author %}
+{% if page.url == "/" %}
+  <title>{{ site.data.settings.title }} · {{ site.data.settings.hero.title }}</title>
+{% elsif page.title %}
+  <title>{{ page.title }} · {{ site.data.settings.title }}</title>
+{% else %}
+  <title>{{ site.data.settings.title }}</title>
+{% endif %}
+
+{% assign desc = page.description | default: site.data.settings.description %}
+<meta name="description" content="{{ desc }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+<meta property="og:site_name" content="{{ site.data.settings.title }}">
+<meta property="og:title" content="{{ page.title | default: site.data.settings.title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{% if page.categories %}article{% else %}website{% endif %}">
+<meta property="og:image" content="{{ site.url }}{{ page.image | default: site.data.settings.seo.default_image }}">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | default: site.data.settings.title }}">
+<meta name="twitter:description" content="{{ desc }}">
+<meta name="twitter:image" content="{{ site.url }}{{ page.image | default: site.data.settings.seo.default_image }}">
+
+{% if site.data.settings.seo.google_site_verification %}
+<meta name="google-site-verification" content="{{ site.data.settings.seo.google_site_verification }}">
+{% endif %}
+{% if site.data.settings.seo.bing_site_verification %}
+<meta name="msvalidate.01" content="{{ site.data.settings.seo.bing_site_verification }}">
+{% endif %}
+
+<link rel="icon" type="image/svg+xml" href="{{ "/assets/images/favicon.svg" | relative_url }}">
+<link rel="apple-touch-icon" href="{{ "/assets/images/avatar.png" | relative_url }}">
+
+<script>
+  try {
+    var stored = localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark") {
+      document.documentElement.setAttribute("data-theme", stored);
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}?v=1">
+
+{% if page.math %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+{% endif %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ a.name }}",
+  "alternateName": "{{ a.name_zh }}",
+  "url": "{{ site.url }}/",
+  "jobTitle": "{{ a.job_title }}",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "{{ a.affiliation }}",
+    "url": "{{ a.affiliation_url }}"
+  },
+  "knowsAbout": {{ a.interests | jsonify }},
+  "sameAs": {{ a.same_as | jsonify }}
+}
+</script>

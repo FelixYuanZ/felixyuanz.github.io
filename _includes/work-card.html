@@ -1,0 +1,15 @@
+<a class="card" href="{{ include.item.url }}">
+  {% if include.item.image %}
+  <span class="card-thumb">
+    <img src="{{ include.item.image | relative_url }}" alt="{{ include.item.image_alt | default: include.item.title }}" loading="lazy">
+  </span>
+  {% endif %}
+  <span class="card-body">
+    <span class="card-role">{{ include.item.role | default: "项目" }}</span>
+    <span class="card-title">{{ include.item.title }}</span>
+    <span class="card-summary">{{ include.item.summary }}</span>
+    {% if include.item.tech %}
+    <span class="card-tech">{{ include.item.tech | join: " · " }}</span>
+    {% endif %}
+  </span>
+</a>

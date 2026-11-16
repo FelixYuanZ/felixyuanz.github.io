@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="minishell 封面占位图">
+  <rect width="1280" height="720" fill="#14161a"/>
+  <rect x="90" y="90" width="1100" height="540" rx="18" fill="#1b1e24" stroke="#2a2e36" stroke-width="2"/>
+  <g fill="#3c424c">
+    <circle cx="140" cy="140" r="10"/><circle cx="176" cy="140" r="10"/><circle cx="212" cy="140" r="10"/>
+  </g>
+  <g font-family="monospace" font-size="30" fill="#e6e4df">
+    <text x="140" y="250"><tspan fill="#7aa7f0">eugene@sjtu</tspan>:~$ ls -l /proc/self</text>
+    <text x="140" y="300">-r--r--r-- 1 eugene eugene 0 Nov 15 21:04 exe</text>
+    <text x="140" y="360"><tspan fill="#7aa7f0">eugene@sjtu</tspan>:~$ cat a.txt | grep err | wc -l</text>
+    <text x="140" y="410">      17</text>
+    <text x="140" y="470"><tspan fill="#7aa7f0">eugene@sjtu</tspan>:~$ sleep 5 &amp;</text>
+    <text x="140" y="520">[1] 20493</text>
+    <text x="140" y="580"><tspan fill="#7aa7f0">eugene@sjtu</tspan>:~$ <tspan fill="#7aa7f0" opacity="0.9">█</tspan></text>
+  </g>
+  <text x="640" y="686" font-family="monospace" font-size="24" fill="#7d838e" text-anchor="middle">封面占位图 · 换成你自己终端的截图</text>
+</svg>

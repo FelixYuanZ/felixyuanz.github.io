@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="entry">
+  <header class="entry-head">
+    <p class="eyebrow">博客</p>
+    <h1>{{ page.title }}</h1>
+    <p class="entry-meta">
+      <time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%Y年%m月%d日" }}</time>
+    </p>
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+  <nav class="backline">
+    <a href="{{ "/blog/" | relative_url }}">← 全部博客</a>
+  </nav>
+</article>

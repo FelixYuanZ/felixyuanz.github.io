@@ -1,0 +1,10 @@
+<li class="row">
+  <a href="{{ include.item.url }}">
+    <span class="row-date">{{ include.item.date | date: "%Y-%m-%d" }}</span>
+    <span class="row-main">
+      <span class="row-title">{{ include.item.title }}</span>
+      <span class="row-summary">{{ include.item.summary | default: include.item.lede }}</span>
+    </span>
+    <span class="row-kind">{{ include.kind }}</span>
+  </a>
+</li>

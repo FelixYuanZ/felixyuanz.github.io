@@ -1,0 +1,77 @@
+# ── 站点基本信息 ────────────────────────────────────────────────
+# url 已按仓库名 FelixYuanZ.github.io 填好；title 和邮箱还需要你本人替换，
+# 详见 README.md 的「部署前必须替换的地方」那张表。
+title: "Eugene"
+description: "本科生的学习记录：C++、系统编程、论文笔记，以及从零实现系列。"
+url: "https://felixyuanz.github.io"
+
+baseurl: ""
+markdown: kramdown
+kramdown:
+  auto_ids: true
+  hard_wrap: false
+  parse_block_html: false
+
+# ── 链接结构 ────────────────────────────────────────────────────
+permalink: /blog/:slug/
+
+collections:
+  works:
+    output: true
+    permalink: /work/:name/
+  notes:
+    output: true
+    permalink: /note/:name/
+  reading:
+    output: true
+    permalink: /paper/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+      lang: zh-CN
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      nav: blog
+      categories: blog
+  - scope:
+      path: ""
+      type: works
+    values:
+      layout: work
+      nav: projects
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+      nav: notes
+  - scope:
+      path: ""
+      type: reading
+    values:
+      layout: reading
+      nav: reading
+      math: false
+
+# ── 插件 ────────────────────────────────────────────────────────
+# jekyll-paginate 负责博客分页，jekyll-sitemap 自动生成 /sitemap.xml
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+
+paginate: 8
+paginate_path: "/blog/page:num/"
+
+# ── 不参与构建的文件 ────────────────────────────────────────────
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - templates
+  - vendor

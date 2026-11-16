@@ -1,0 +1,47 @@
+---
+layout: default
+---
+<article class="entry work-entry">
+  <header class="entry-head">
+    <p class="eyebrow">项目 · {{ page.role | default: "实验" }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}
+    <p class="lede">{{ page.subtitle }}</p>
+    {% endif %}
+    <p class="entry-meta">
+      {% if page.period %}<span>{{ page.period }}</span>{% endif %}
+      {% if page.course %}<span>{{ page.course }}</span>{% endif %}
+    </p>
+    {% if page.tags %}
+    <ul class="taglist">
+      {% for t in page.tags %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  {% if page.image %}
+  <figure class="entry-figure">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" loading="lazy">
+    {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="prose">
+{{ content }}
+  </div>
+
+  {% if page.links %}
+  <section class="entry-links">
+    <h2>相关材料</h2>
+    <ul>
+      {% for l in page.links %}
+      <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <nav class="backline">
+    <a href="{{ "/projects/" | relative_url }}">← 全部项目</a>
+  </nav>
+</article>

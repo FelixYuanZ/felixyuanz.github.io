@@ -1,0 +1,71 @@
+---
+layout: default
+nav: home
+---
+{% assign s = site.data.settings %}
+{% assign a = s.author %}
+
+<section class="hero">
+  <img class="hero-avatar" src="{{ a.avatar | relative_url }}" alt="{{ a.name }} 的头像" width="112" height="112">
+  <h1 class="hero-title">{{ s.hero.title }}</h1>
+  <p class="hero-lede">{{ s.hero.description }}</p>
+  <ul class="interests">
+    {% for i in a.interests %}<li>{{ i }}</li>{% endfor %}
+  </ul>
+  <p class="hero-links">
+    {% for l in s.social %}<a href="{{ l.url }}"{% if l.url contains "mailto:" %}{% else %} target="_blank" rel="noopener"{% endif %}>{{ l.label }}</a>{% endfor %}
+    <a href="{{ "/cv/" | relative_url }}">CV</a>
+  </p>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <h2>项目</h2>
+    <a class="more" href="{{ "/projects/" | relative_url }}">全部 {{ site.works.size }} 个 →</a>
+  </div>
+  {% assign works = site.works | sort: "date" | reverse %}
+  <div class="card-grid">
+    {% for w in works limit:3 %}
+    {% include work-card.html item=w %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="home-section split">
+  <div class="split-col">
+    <div class="section-head">
+      <h2>笔记</h2>
+      <a class="more" href="{{ "/notes/" | relative_url }}">全部 →</a>
+    </div>
+    {% assign notes = site.notes | sort: "date" | reverse %}
+    <ul class="rows">
+      {% for n in notes limit:4 %}
+      {% include entry-row.html item=n kind="笔记" %}
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="split-col">
+    <div class="section-head">
+      <h2>论文笔记</h2>
+      <a class="more" href="{{ "/reading/" | relative_url }}">全部 →</a>
+    </div>
+    {% assign papers = site.reading | sort: "date" | reverse %}
+    <ul class="rows">
+      {% for p in papers limit:4 %}
+      {% include entry-row.html item=p kind="论文" %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <h2>最近的生活</h2>
+    <a class="more" href="{{ "/blog/" | relative_url }}">全部 →</a>
+  </div>
+  <ul class="rows">
+    {% for post in site.posts limit:3 %}
+    {% include entry-row.html item=post kind="博客" %}
+    {% endfor %}
+  </ul>
+</section>

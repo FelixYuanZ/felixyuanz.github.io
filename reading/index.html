@@ -1,0 +1,19 @@
+---
+layout: default
+nav: reading
+---
+{% assign papers = site.reading | sort: "date" | reverse %}
+<article class="listing">
+  <header class="page-head">
+    <h1>论文笔记</h1>
+    <p class="lede">每周至少精读一篇。格式固定：这篇想解决什么、怎么做到的、我没读懂的地方、以及它能不能被我复现一遍。读完写不出来就等于没读。</p>
+  </header>
+  <ul class="rows rows-lg">
+    {% for p in papers %}
+    {% include entry-row.html item=p kind="论文" %}
+    {% endfor %}
+  </ul>
+  {% if papers.size == 0 %}
+  <p class="empty">还没有内容。往 <code>_reading/</code> 里放一个 <code>.md</code> 文件就会出现第一条。</p>
+  {% endif %}
+</article>

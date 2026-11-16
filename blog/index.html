@@ -1,0 +1,26 @@
+---
+layout: default
+nav: blog
+---
+<article class="listing">
+  <header class="page-head">
+    <h1>博客</h1>
+    <p class="lede">不写技术的东西：生活、旅行、看到的和想到的。</p>
+  </header>
+
+  <ul class="rows rows-lg">
+    {% for post in paginator.posts %}
+    {% include entry-row.html item=post kind="博客" %}
+    {% endfor %}
+  </ul>
+
+  <nav class="pager" aria-label="分页">
+    {% if paginator.previous_page %}
+    <a class="pager-prev" href="{{ paginator.previous_page_path | relative_url }}">← 更早的文章</a>
+    {% endif %}
+    <span class="pager-count">第 {{ paginator.page }} 页 / 共 {{ paginator.total_pages }} 页</span>
+    {% if paginator.next_page %}
+    <a class="pager-next" href="{{ paginator.next_page_path | relative_url }}">更新的下一页 →</a>
+    {% endif %}
+  </nav>
+</article>

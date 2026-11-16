@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<article class="entry reading-entry">
+  <header class="entry-head">
+    <p class="eyebrow">论文笔记</p>
+    <h1>{{ page.paper | default: page.title }}</h1>
+    {% if page.authors %}
+    <p class="paper-authors">{{ page.authors }}</p>
+    {% endif %}
+    <p class="entry-meta">
+      {% if page.venue %}<span>{{ page.venue }}</span>{% endif %}
+      {% if page.year %}<span>{{ page.year }}</span>{% endif %}
+      <time datetime="{{ page.date | date: "%Y-%m-%d" }}">读于 {{ page.date | date: "%Y年%m月" }}</time>
+    </p>
+    {% if page.verdict %}
+    <p class="verdict">{{ page.verdict }}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+{{ content }}
+  </div>
+
+  {% if page.links %}
+  <section class="entry-links">
+    <h2>原文链接</h2>
+    <ul>
+      {% for l in page.links %}
+      <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <nav class="backline">
+    <a href="{{ "/reading/" | relative_url }}">← 全部论文笔记</a>
+  </nav>
+</article>

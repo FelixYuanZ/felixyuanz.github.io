@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Easy2D 课程项目封面占位图">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243b5c"/>
+      <stop offset="1" stop-color="#4a6f9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <g fill="#fbfbf8" opacity="0.85">
+    <rect x="150" y="120" width="8" height="8"/><rect x="300" y="80" width="8" height="8"/>
+    <rect x="520" y="150" width="8" height="8"/><rect x="760" y="70" width="8" height="8"/>
+    <rect x="980" y="130" width="8" height="8"/><rect x="1120" y="90" width="8" height="8"/>
+    <rect x="640" y="60" width="8" height="8"/>
+  </g>
+  <g fill="#1b1d20" opacity="0.55">
+    <rect x="0" y="520" width="1280" height="40"/><rect x="0" y="600" width="1280" height="120"/>
+  </g>
+  <g fill="#1f5fbf">
+    <rect x="420" y="440" width="60" height="80"/>
+    <rect x="435" y="415" width="30" height="25"/>
+  </g>
+  <g fill="#e5b94b">
+    <rect x="700" y="450" width="70" height="70"/>
+    <rect x="712" y="430" width="46" height="20"/>
+  </g>
+  <g fill="#cfe2ff" opacity="0.35">
+    <rect x="900" y="360" width="120" height="120"/>
+  </g>
+  <text x="640" y="672" font-family="monospace" font-size="26" fill="#e6e4df" text-anchor="middle" opacity="0.8">封面占位图 · 换成你游戏运行时的截图</text>
+</svg>

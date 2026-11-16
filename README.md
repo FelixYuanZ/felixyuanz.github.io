@@ -1,0 +1,174 @@
+# 个人学术主页（Jekyll + GitHub Pages）
+
+一个给**还没有科研成果的本科生**用的学术型个人主页脚手架。架构照抄了 kevinhyj.github.io 那类研究者的做法：Jekyll 静态站、内容按类型分 collection、GitHub Actions 云端构建、手写 CSS、完整的 SEO 元数据。
+
+线上部署之后地址就是 `https://felixyuanz.github.io`，免费、永久、无需服务器。
+
+---
+
+## 1. 部署前必须替换的地方
+
+全部集中在下面 6 处。改完就能上线，其它文件不用动。
+
+| # | 文件 | 改什么 | 不改会怎样 |
+|---|---|---|---|
+| 1 | `_config.yml` 第 5 行 | ~~`url`~~ 已按 `https://felixyuanz.github.io` 填好，如果你的仓库名不是 `FelixYuanZ.github.io` 才需要改 | 页面里的 canonical / OG 链接指向别人的域名，SEO 直接废掉 |
+| 2 | `_data/settings.yml` | `title`、`author.name`、`author.name_zh`、`author.affiliation`、`contact.email`、`social` 里的 URL | 首页和页脚显示占位文字 |
+| 3 | `_data/settings.yml` 的 `avatar` | 换成你自己的照片路径 | 首页头像是个写着"换掉我"的圆圈 |
+| 4 | `assets/images/og-default.png` | 换成 1200×630 的真实图片 | 微信/Twitter 分享出去没有预览图 |
+| 5 | `contact.md` 第 10 行 | 邮箱（显示文字 + `mailto:` 两处都要改） | 别人给你发不了邮件 |
+| 6 | `now.md` / `cv.md` | 把所有 `<!-- TODO -->` 和"（示例）"处理掉 | 招生老师一眼看出是模板 |
+
+**最省事的做法**：在编辑器里全局搜索这两个字符串，逐个确认替换 —— `change-me@example.com`、`Eugene`。用户名那批（`your-username`）已经替你替换成 `FelixYuanZ` / `felixyuanz.github.io` 了。
+
+---
+
+## 2. 部署（一次性，约 15 分钟）
+
+### 2.1 在 GitHub 上建仓库
+
+1. 打开 <https://github.com/new>
+2. Repository name **必须完全等于**你的用户名加后缀：`FelixYuanZ.github.io`
+   （名字错一个字符，地址就变成 `/仓库名/` 子路径，`_config.yml` 里的 url 和 baseurl 都得跟着改。）
+3. 选 **Public**。
+4. **不要**勾选 "Add a README"、不要选 .gitignore、不要选 license —— 本地已经有文件了，勾了会产生冲突。
+5. Create repository。
+
+### 2.2 从本机推上去
+
+在 **Git Bash**（不是 PowerShell，Windows 的 PowerShell 里 `cd` 到中文/带空格路径的规则不同）里逐行执行：
+
+```sh
+cd D:/A/qoder-default/personal-site
+git init
+git add -A
+git commit -m "个人主页第一版：Jekyll + GitHub Pages"
+git branch -M main
+git remote add origin https://github.com/FelixYuanZ/FelixYuanZ.github.io.git
+git push -u origin main
+```
+
+第一次 push 会弹出浏览器让你登录 GitHub 授权，授权完自动继续。如果弹浏览器失败，用 `git config --global credential.helper manager` 之后再 push。
+
+### 2.3 打开 Pages（这一步最容易漏）
+
+仓库页面 → **Settings** → 左侧 **Pages** → **Build and deployment** → **Source** 选 **GitHub Actions**（不是 "Deploy from a branch"）。
+
+然后仓库顶部标签栏点 **Actions**，能看到 "Deploy Jekyll site to Pages" 正在跑。绿色 ✓ 之后，访问 `https://felixyuanz.github.io`。
+
+> 如果 Actions 里那条工作流根本没出现：说明 `.github/workflows/pages.yml` 没被推上去，检查 `git status` 有没有未提交的改动。
+
+---
+
+## 3. 目录地图
+
+```
+_config.yml              站点骨架：链接规则、collection 定义、插件
+_data/settings.yml       所有个人信息 —— 日常只用改这个文件
+_includes/               页面片段（head / nav / footer / 卡片 / 列表行）
+_layouts/                5 种页面模板：default page work note reading post
+index.html               首页
+projects/ notes/ reading/ blog/   四个列表页
+cv.md  now.md  contact.md  404.md  单页
+_works/                  项目 → 发布到 /work/xxx/
+_notes/                  技术笔记 → /note/xxx/
+_reading/                论文笔记 → /paper/xxx/
+_posts/                  博客 → /blog/xxx/（文件名必须是 YYYY-MM-DD-标题.md）
+templates/               四种写作模板（不参与构建，抄了就完事）
+assets/css/main.css      全站样式，变量集中在文件开头
+assets/images/covers/    项目卡片封面（现在是 SVG 占位图）
+```
+
+内容类型的分工很重要，别混：
+
+- `_works/` —— 有代码的东西。规则：**没有能跑通的仓库就别写这一类。**
+- `_notes/` —— 你困惑过的问题。规则：不写"XX 用法总结"。
+- `_reading/` —— 论文。规则：**原文里的数字不要抄**，写"见表 1，自己核对"。
+- `_posts/` —— 生活。规则：不写技术。
+
+---
+
+## 4. 日常写作：加一篇新内容
+
+1. 复制 `templates/note.md`（或 work/reading/post）到对应目录，重命名成 `2026-11-20-一个英文短标题.md`
+2. 填 front matter（`title` 和 `summary` 必填，`summary` 会出现在列表页）
+3. 写正文
+4. `git add . && git commit -m "笔记：标题" && git push`
+5. 一分钟后线上就有
+
+> 图片放 `assets/images/`，代码块用三个反引号围栏。需要公式时把 front matter 的 `math` 改成 `true`，然后 `\(E=mc^2\)` 写行内式，`\[ ... \]` 写独立式。
+
+---
+
+## 5. 大一没成果时，能做什么（30 个具体选题）
+
+我按"能做出来的概率 × 对申请/进实验室的边际价值"排过序。前 10 个是我认为这学年就该完成的。
+
+### A. 从零实现系列（项目，最容易写出说服力）
+
+1. `minishell` — fork/exec/pipe/重定向/后台任务（本站已给示例）
+2. 光线追踪器 — 只用标准库，输出 PPM（已给示例）
+3. 正则表达式引擎 — Thompson NFA，再对比回溯法为什么会指数爆炸
+4. JSON 解析器 + 一个 `jq` 风格命令行小工具
+5. 线程池 + 并发队列 — 交付物是**一张吞吐随线程数变化的曲线图**
+6. 手写哈希表，然后回答"为什么标准库的 unordered_map 在我的数据上更慢"
+7. 简版 `malloc`（first-fit + 合并空闲块），测碎片率
+8. 一个栈式虚拟机，跑一个自己设计的小语言或 Forth 子集
+9. HTTP 服务器 — 单线程 `epoll`/IOCP，测 RPS 并解释瓶颈
+10. `nand2tetris` 全程 — 从与非门到玩具编译器，十二篇文章的最佳系列之一
+
+这一类的写作规则：**每一篇都要有一个数字**（多少行、多快、加速比、和朴素做法差多少）。数字是最容易验证、也最难造假的东西。
+
+### B. 课程的东西重新做一遍（成本最低）
+
+11. 把被扣分的作业重做，写"当时错在哪、现在怎么判断"
+12. 高数/线代里某个定理，用代码验证一次（比如幂法求特征值）
+13. 程序设计课的"错题本"整理成公开笔记
+14. 一门课结束时写一篇"这门课教的东西和我原本以为的不一样在哪"
+
+### C. 笔记类（写困惑，不写总结）
+
+15. 系统调用为什么慢 / 一个 `printf` 到底走了多远
+16. 内存对齐：为什么结构体换个顺序就小了 25%
+17. 链接与符号：`undefined reference` 的四种成因
+18. 浮点数：`0.1 + 0.2 != 0.3` 的完整解释，以及它怎么让程序死循环
+19. 缓存行与 false sharing，配一个能测出差距的实验
+20. vtable 的内存布局，画出来
+21. RAII 与"为什么 C++ 里没有 finally"
+22. `make` 和 `CMake` 各自到底在解决什么问题
+23. 我怎么读 man page（工具类经验最容易被人搜到）
+
+### D. 论文类（每周一次，攒索引）
+
+24. 经典先行：Ritchie & Thompson 的 UNIX、Lamport 的时钟、End-to-End、MapReduce —— 这些没有数学门槛，适合起步
+25. 每篇配一个"两小时能做完的小实验"，让笔记有可验证的部分
+26. 读完 12 篇之后写一篇总述：我对这个方向的理解变了什么
+
+### E. 只有本科生才写得出的东西（差异化）
+
+27. `/now/` 这一页每季更新（脚手架里已经有了）
+28. 访谈三个学长学姐："你大一最后悔没做什么"，写成一篇
+29. 我给自己开的大一书单 + 每本读完的两句评价
+30. 这台 Windows 上的工具链踩坑记录（本机实测、可复现，是搜索流量最好的一类）
+
+**节奏建议**：一学年 12–15 篇足够。项目 6 篇、笔记 6 篇、论文 4 篇，每两周一篇。比这更高产量的话，质量一定在掉。
+
+---
+
+## 6. 想在本地预览？
+
+Jekyll 需要 Ruby，你这台机器上没有。三条路，按推荐顺序：
+
+1. **不预览，直接 push，看线上。** 个人主页 90% 的改动是文字， Actions 一分钟后就给你结果。这是最省事也最不会出错的用法。
+2. **GitHub Codespaces（免费额度够用）**：仓库页面上按 `.` 键或者 Code → Codespaces 开个云端 VS Code，终端里 `bundle install && bundle exec jekyll serve`，它会把端口转成浏览器预览。不用装任何东西。
+3. **本机装 Ruby+Devkit**：装完在 MSYS2 里选 `msys2-devel` 和 `rake`/`gcc` 组件，再 `gem install jekyll bundler`。Windows 上这条路坑最多，除非你打算长期改样式，否则不值得。
+
+想加 RSS：`Gemfile` 里加一行 `gem "jekyll-feed"`，`_config.yml` 的 `plugins` 里加 `- jekyll-feed`，再把 `_includes/head.html` 里注释掉的那行 `<link rel="alternate">` 恢复。
+
+---
+
+## 7. 这个脚手架的状态（诚实说明）
+
+- 已校验的部分：结构、YAML 前置数据、Liquid 变量与标签配对、include 引用关系、内部链接、Markdown 渲染（表格/代码块/引用块）。做法是用一个自写的 Jekyll 子集渲染器把整站跑了一遍（18 个页面，无警告、无坏链），再把渲染出的 HTML 用无头 Edge 在 1440px 与 360px 两档宽度下截图，逐页看过明暗两种配色。
+- 未校验的部分：真正的 `bundle exec jekyll build` **没有跑过**（本机没有 Ruby）。上面那个渲染器只覆盖本站用到的语法，不等于 Jekyll。所以第一次 push 后请盯一下 Actions 的输出；如果报红，把错误日志原文贴回来，我改。
+- 全站示例内容都带「这是示例条目」的引用块。发布前务必核实事实、替换数字，或者整篇删掉——**留着编造的项目比没有项目更糟**。
