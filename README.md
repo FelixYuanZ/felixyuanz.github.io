@@ -8,15 +8,16 @@
 
 ## 1. 还需要你本人填的地方
 
-姓名、邮箱、仓库名、链接都已经填成真实值了。剩下的是**只有你自己知道的信息**，共 5 处：
+姓名、邮箱、仓库名、链接、头像都已经填成真实值了。剩下的是**只有你自己知道的信息**，共 4 处：
 
 | # | 文件 | 改什么 | 不改会怎样 |
 |---|---|---|---|
 | 1 | `_data/settings.yml` 的 `interests` + `hero` | 那五个方向标签和首页两句大字，是不是你真的想写的东西 | 别人搜到的关键词不是你的 |
-| 2 | `_data/settings.yml` 的 `avatar` | 换成你自己的照片路径（现在是占位圆圈） | 首页头像是个写着"换掉我"的图 |
-| 3 | `assets/images/og-default.png` | 换成 1200×630 的真实图片 | 微信/Twitter 分享出去没有预览图 |
-| 4 | `cv.md` | "专业名称"、课程、GPA、活动那一节的所有 `<!-- TODO -->` | 招生老师一眼看出是模板 |
-| 5 | `now.md` | 时间、学校、方向 + 那个 TODO | 同上 |
+| 2 | `assets/images/og-default.png` | 换成 1200×630 的真实图片 | 微信/Twitter 分享出去没有预览图 |
+| 3 | `cv.md` | "专业名称"、课程、GPA、活动那一节的所有 `<!-- TODO -->` | 招生老师一眼看出是模板 |
+| 4 | `now.md` | 时间、学校、方向 + 那个 TODO | 同上 |
+
+头像：`assets/images/avatar.jpg`（512×512）是从原图 1248×1365 里裁出来的正方形（裁切框 x=172, y=200, 边长 450，以头部为中心），首页用 CSS 的 `border-radius: 50%` 裁成圆；`assets/images/avatar.png`（180×180）是同一张图，给 iOS 的 apple-touch-icon 用。要换照片，把新图裁成正方形覆盖这两个文件即可，不用改代码。
 
 **最省事的做法**：在编辑器里全局搜索 `TODO` 和 `（示例）`，逐个确认。已经替你替换掉的占位符：`your-username` → `FelixYuanZ` / `felixyuanz.github.io`；`Eugene` → `徐元哲` / `Felix Xu`；`change-me@example.com` → `2387242844@sjtu.edu.cn`（现在只在 `_data/settings.yml` 里出现两行，其余页面都通过 `{% include em.html %}` 读它，见 1.1）。
 

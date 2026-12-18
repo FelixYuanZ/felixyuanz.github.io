@@ -44,8 +44,9 @@ author:
     - "高性能计算"
     - "AI Infra"
     - "从零实现"
-  # 首页头像。换成真实照片后把这行改成 /assets/images/avatar.jpg
-  avatar: "/assets/images/avatar.svg"
+  # 首页头像：assets/images/avatar.jpg（512×512 正方形，圆形裁切由 CSS 负责）。
+  # 想换照片就把新图裁成正方形覆盖这个文件，命名不用改。
+  avatar: "/assets/images/avatar.jpg"
   bio: "把课上学的东西写成能跑、能看懂、能被搜到的东西。"
   same_as:
     - "https://github.com/FelixYuanZ"
