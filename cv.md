@@ -31,6 +31,7 @@ lede: "这份页面在浏览器里按 Ctrl+P 就能打印成一页 A4。Markdown
 
 ## 写作
 
+- [Helping University Students Disconnect Without Losing Connection](/writing/disconnect-without-losing-connection/) —— ENGL1000J 英文议论文（2026 秋）
 - [我读一篇论文的固定流程](/note/how-i-read-papers/)
 - [std::move 到底做了什么](/note/what-move-actually-does/)
 

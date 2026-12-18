@@ -25,6 +25,9 @@ collections:
   reading:
     output: true
     permalink: /paper/:name/
+  writing:
+    output: true
+    permalink: /writing/:name/
 
 defaults:
   - scope:
@@ -58,6 +61,12 @@ defaults:
       layout: reading
       nav: reading
       math: false
+  - scope:
+      path: ""
+      type: writing
+    values:
+      layout: essay
+      nav: writing
 
 # ── 插件 ────────────────────────────────────────────────────────
 # jekyll-paginate 负责博客分页，jekyll-sitemap 自动生成 /sitemap.xml

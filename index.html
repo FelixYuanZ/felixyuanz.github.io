@@ -62,6 +62,19 @@ nav: home
 
 <section class="home-section">
   <div class="section-head">
+    <h2>写作</h2>
+    <a class="more" href="{{ "/writing/" | relative_url }}">全部 →</a>
+  </div>
+  {% assign essays = site.writing | sort: "date" | reverse %}
+  <ul class="rows">
+    {% for w in essays limit:3 %}
+    {% include entry-row.html item=w kind="写作" %}
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
     <h2>最近的生活</h2>
     <a class="more" href="{{ "/blog/" | relative_url }}">全部 →</a>
   </div>

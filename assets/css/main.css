@@ -713,6 +713,14 @@ hr {
   padding-block: .3rem;
 }
 
+/* 写作页：MLA Works Cited 的悬挂缩进（条目是 Works Cited 标题之后的段落） */
+.essay-entry .prose h2#works-cited ~ p {
+  padding-left: 1.8em;
+  text-indent: -1.8em;
+  margin-bottom: .8em;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- 11. 页脚 ---------- */
 .site-footer {
   border-top: 1px solid var(--line);

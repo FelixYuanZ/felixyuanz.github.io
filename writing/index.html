@@ -1,0 +1,19 @@
+---
+layout: default
+nav: writing
+---
+{% assign essays = site.writing | sort: "date" | reverse %}
+<article class="listing">
+  <header class="page-head">
+    <h1>写作</h1>
+    <p class="lede">课程论文和认真写完的长文。放上来的都是定稿：英文原文照录，前面配一段中文导读，说清它想论证什么、怎么论证的。</p>
+  </header>
+  <ul class="rows rows-lg">
+    {% for w in essays %}
+    {% include entry-row.html item=w kind="写作" %}
+    {% endfor %}
+  </ul>
+  {% if essays.size == 0 %}
+  <p class="empty">还没有内容。往 <code>_writing/</code> 里放一个 <code>.md</code> 文件就会出现第一条。</p>
+  {% endif %}
+</article>

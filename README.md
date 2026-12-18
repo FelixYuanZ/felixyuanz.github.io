@@ -115,15 +115,16 @@ Source 选 **GitHub Actions**，其余不用填。然后仓库顶部标签栏点
 _config.yml              站点骨架：链接规则、collection 定义、插件
 _data/settings.yml       所有个人信息 —— 日常只用改这个文件
 _includes/               页面片段（head / nav / footer / 卡片 / 列表行 / em 邮箱混淆）
-_layouts/                5 种页面模板：default page work note reading post
+_layouts/                6 种页面模板：default page work note reading post essay
 index.html               首页
-projects/ notes/ reading/ blog/   四个列表页
+projects/ notes/ reading/ writing/ blog/   五个列表页
 cv.md  now.md  contact.md  404.md  单页
 _works/                  项目 → 发布到 /work/xxx/
 _notes/                  技术笔记 → /note/xxx/
 _reading/                论文笔记 → /paper/xxx/
+_writing/                课程论文与长文 → /writing/xxx/
 _posts/                  博客 → /blog/xxx/（文件名必须是 YYYY-MM-DD-标题.md）
-templates/               四种写作模板（不参与构建，抄了就完事）
+templates/               五种写作模板（不参与构建，抄了就完事）
 assets/css/main.css      全站样式，变量集中在文件开头
 assets/images/covers/    项目卡片封面（现在是 SVG 占位图）
 ```
@@ -133,13 +134,14 @@ assets/images/covers/    项目卡片封面（现在是 SVG 占位图）
 - `_works/` —— 有代码的东西。规则：**没有能跑通的仓库就别写这一类。**
 - `_notes/` —— 你困惑过的问题。规则：不写"XX 用法总结"。
 - `_reading/` —— 论文。规则：**原文里的数字不要抄**，写"见表 1，自己核对"。
+- `_writing/` —— 成篇的写作：课程论文、英文议论文。规则：**正文照录定稿，不改用词**；标题下配中文导读，说清论点和论证路线。
 - `_posts/` —— 生活。规则：不写技术。
 
 ---
 
 ## 4. 日常写作：加一篇新内容
 
-1. 复制 `templates/note.md`（或 work/reading/post）到对应目录，重命名成 `2026-11-20-一个英文短标题.md`
+1. 复制 `templates/note.md`（或 work/reading/essay/post）到对应目录，重命名成 `2026-11-20-一个英文短标题.md`
 2. 填 front matter（`title` 和 `summary` 必填，`summary` 会出现在列表页）
 3. 写正文
 4. `git add . && git commit -m "笔记：标题" && git push`
@@ -218,7 +220,7 @@ Jekyll 需要 Ruby，你这台机器上没有。三条路，按推荐顺序：
 
 ## 7. 这个脚手架的状态（诚实说明）
 
-- 已校验的部分：结构、YAML 前置数据、Liquid 变量与标签配对、include 引用关系、内部链接、Markdown 渲染（表格/代码块/引用块）。做法是用一个自写的 Jekyll 子集渲染器把整站跑了一遍（18 个页面，无警告、无坏链），再把渲染出的 HTML 用无头 Edge 在 1440px 与 360px 两档宽度下截图，逐页看过明暗两种配色。
+- 已校验的部分：结构、YAML 前置数据、Liquid 变量与标签配对、include 引用关系、内部链接、Markdown 渲染（表格/代码块/引用块）。做法是用一个自写的 Jekyll 子集渲染器把整站跑了一遍（20 个页面，无警告、无坏链），再把渲染出的 HTML 用无头 Edge 在 1440px 与 360px 两档宽度下截图，逐页看过明暗两种配色。写作栏目（`/writing/` 与 ENGL1000J 那篇论文）是之后新加的：论文正文、Works Cited 与 docx 原文逐段比对过一字不差，页面同样过了本地渲染和截图，真实 Jekyll 的线上效果还没在线上跑过（下一次 push 后确认）。
 - 未校验的部分：真正的 `bundle exec jekyll build` 本机跑不了（没有 Ruby），但**线上已经用真 Jekyll 构建成功**，两条路径都验过了：branch 模式（Jekyll 3.10）和 Actions（Jekyll 4.3）各跑绿一次，我逐个 URL 核对过线上产物 —— 首页、四个列表页、`/work/minishell/`、`/note/…`、`/paper/…`、`/cv/`、`/now/`、`/contact/`、`/404.html`、`/assets/css/main.css`、`/assets/js/theme.js`、两张图片、`/sitemap.xml`（16 条 URL）全部 200，permalink 和绝对路径都对。`/blog/page2/` 和 `/feed.xml` 是 404，属于预期：前者只有一篇博客、没有第二页，后者要按第 6 节启用了 `jekyll-feed` 才有。
 - 邮箱混淆单独验过：渲染产物里 `2387242844@sjtu.edu.cn` 出现 0 次（只有拆开的 `data-u` / `data-h`），再用无头 Edge 执行 JS 后 dump DOM，确认三个页面都拼回了 `mailto:`、链接文字正确、且 `data-u` 残留 0 个。**这一步依赖 JavaScript**：浏览器禁用 JS 时看到的是 `2387242844 at sjtu dot edu dot cn`，能看懂但点不动。
 - 仍然没人替你看过的：数学公式渲染（站内目前没有页面开 `math: true`）、真机上的暗色模式与窄屏（我只在无头浏览器里截过 1440px / 360px）、以及任何一篇示例内容的**事实正确性**。

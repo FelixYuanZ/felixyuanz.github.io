@@ -20,6 +20,9 @@ menu:
   - key: reading
     title: "论文"
     url: "/reading/"
+  - key: writing
+    title: "写作"
+    url: "/writing/"
   - key: cv
     title: "CV"
     url: "/cv/"
