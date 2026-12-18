@@ -17,7 +17,7 @@
 | 3 | `cv.md` | "专业名称"、课程、GPA、活动那一节的所有 `<!-- TODO -->` | 招生老师一眼看出是模板 |
 | 4 | `now.md` | 时间、学校、方向 + 那个 TODO | 同上 |
 
-头像：`assets/images/avatar.jpg`（512×512）是从原图 1248×1365 里裁出来的正方形（裁切框 x=172, y=200, 边长 450，以头部为中心），首页用 CSS 的 `border-radius: 50%` 裁成圆；`assets/images/avatar.png`（180×180）是同一张图，给 iOS 的 apple-touch-icon 用。要换照片，把新图裁成正方形覆盖这两个文件即可，不用改代码。
+首页照片：`assets/images/portrait.jpg`（1100×1203，从 1248×1365 的原图等比缩小转成 JPEG，**整张照片不裁切**），在 hero 左边以圆角矩形显示，右边是放大加粗的标题 —— 布局参考了 Yanjie Huang 那类研究者的主页。`assets/images/avatar.png`（180×180，同一张图裁出的头部正方形）给 iOS 的 apple-touch-icon 用。要换照片：把新图存成 `portrait.jpg` 覆盖即可，宽高比不限（宽度 1200px 上下最合适），不用改代码；`_data/settings.yml` 的 `author.photo` 指向它。
 
 **最省事的做法**：在编辑器里全局搜索 `TODO` 和 `（示例）`，逐个确认。已经替你替换掉的占位符：`your-username` → `FelixYuanZ` / `felixyuanz.github.io`；`Eugene` → `徐元哲` / `Felix Xu`；`change-me@example.com` → `2387242844@sjtu.edu.cn`（现在只在 `_data/settings.yml` 里出现两行，其余页面都通过 `{% include em.html %}` 读它，见 1.1）。
 

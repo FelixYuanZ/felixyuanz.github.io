@@ -6,16 +6,18 @@ nav: home
 {% assign a = s.author %}
 
 <section class="hero">
-  <img class="hero-avatar" src="{{ a.avatar | relative_url }}" alt="{{ a.name }} 的头像" width="112" height="112">
-  <h1 class="hero-title">{{ s.hero.title }}</h1>
-  <p class="hero-lede">{{ s.hero.description }}</p>
-  <ul class="interests">
-    {% for i in a.interests %}<li>{{ i }}</li>{% endfor %}
-  </ul>
-  <p class="hero-links">
-    {% for l in s.social %}{% if l.url contains "mailto:" %}{% assign addr = l.url | remove: "mailto:" %}{% include em.html email=addr text=l.label %}{% else %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endif %}{% endfor %}
-    <a href="{{ "/cv/" | relative_url }}">CV</a>
-  </p>
+  <img class="hero-photo" src="{{ a.photo | relative_url }}" alt="{{ a.name_zh }}（{{ a.name }}）的照片" width="1100" height="1203">
+  <div class="hero-text">
+    <h1 class="hero-title">{{ s.hero.title }}</h1>
+    <p class="hero-lede">{{ s.hero.description }}</p>
+    <ul class="interests">
+      {% for i in a.interests %}<li>{{ i }}</li>{% endfor %}
+    </ul>
+    <p class="hero-links">
+      {% for l in s.social %}{% if l.url contains "mailto:" %}{% assign addr = l.url | remove: "mailto:" %}{% include em.html email=addr text=l.label %}{% else %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endif %}{% endfor %}
+      <a href="{{ "/cv/" | relative_url }}">CV</a>
+    </p>
+  </div>
 </section>
 
 <section class="home-section">

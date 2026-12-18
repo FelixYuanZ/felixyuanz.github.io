@@ -196,22 +196,34 @@ hr {
 /* ---------- 5. 首页 hero ---------- */
 .hero {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4.5vw, 3.5rem);
+  align-items: center;
   padding-bottom: clamp(2rem, 5vw, 3.5rem);
   border-bottom: 1px solid var(--line);
 }
 
-.hero-avatar {
-  width: 6rem;
-  height: 6rem;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--line);
+/* 整张照片、不裁切；圆角只是把矩形磨了四个角 */
+.hero-photo {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
   background: var(--panel);
 }
 
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .8rem;
+  min-width: 0;
+}
+
 .hero-title {
-  font-size: clamp(1.9rem, 5vw, 2.9rem);
+  font-size: clamp(2.05rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
   max-width: 24ch;
   margin: 0;
 }
@@ -777,6 +789,11 @@ hr {
 }
 
 /* ---------- 14. 窄屏 ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  .hero-photo { max-width: 22rem; }
+}
+
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .header-inner { min-height: 3.2rem; }
@@ -787,5 +804,4 @@ hr {
   .row-date { grid-column: 1; grid-row: 1; }
   .row-main { grid-column: 1; grid-row: 2; }
   .card-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-avatar { width: 4.5rem; height: 4.5rem; }
 }
